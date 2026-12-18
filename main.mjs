@@ -2,8 +2,10 @@
 // preserve every field. Node.js 22, standard library only.
 import { readFileSync } from "node:fs";
 
-// One read of stdin; input is always a valid JSON array.
-const records = JSON.parse(readFileSync(0, "utf8"));
+// One read of stdin; input is a valid JSON array (empty input
+// is treated as an empty array rather than a parse error).
+const input = readFileSync(0, "utf8");
+const records = input.trim() ? JSON.parse(input) : [];
 
 // One pass: a Map keeps only the first record seen for each id,
 // so later duplicates (even with different data) are dropped.
